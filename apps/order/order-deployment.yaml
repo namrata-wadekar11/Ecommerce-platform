@@ -18,9 +18,11 @@ spec:
         image: busybox:1.28
         command: ['sh', '-c', "until nc -vz postgres 5432; do echo waiting for db; sleep 2; done"]
       containers:
-      - name: order-deployment
-        image: order-service:latest
-        imagePullPolicy: Never
+      # - name: order-deployment
+      #   image: order-service:latest
+      #   imagePullPolicy: Never
+      - name: order-service 
+        image: europe-west3-docker.pkg.dev/devops-dev-484709/ecommerce-dev/order-service:cc81ac5c 
         resources:
           requests:
             memory: "100Mi"
@@ -68,4 +70,5 @@ spec:
               configMapKeyRef:
                 name: order-config
                 key: PRODUCT_SERVICE_URL
-
+      imagePullSecrets: 
+          - name: gcp-artifact-registry
